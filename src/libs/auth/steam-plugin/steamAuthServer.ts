@@ -125,7 +125,9 @@ export const steamAuthServer = (
             const error = e as Error;
             logger.error(error.message);
 
-            return ctx.redirect('/api/auth/error?error=' + error.message);
+            return ctx.redirect(
+              '/api/auth/error?error=' + encodeURIComponent(error.message)
+            );
           }
         }
       ),
