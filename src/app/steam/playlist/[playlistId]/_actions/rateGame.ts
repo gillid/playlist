@@ -23,6 +23,15 @@ export const rateGame = async (
 
   const { gameId, rating } = argSchema.parse(arg);
 
+  const game = await prisma.steamPlaylistGame.findUnique({
+    where: { id: gameId },
+    select: { archived: true },
+  });
+
+  if (!game || game.archived) {
+    throw new Error('Game is archived or not found');
+  }
+
   const updated = await prisma.steamPlaylistGameRating.upsert({
     where: {
       gameId_profileId: {
