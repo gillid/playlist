@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useTransition } from 'react';
+import React, { useCallback, useEffect, useState, useTransition } from 'react';
 import { Loader2Icon } from 'lucide-react';
 import { getClientEnv } from '@/libs/env/client';
 import { Button } from '@/ui/button';
@@ -15,14 +15,14 @@ export const AccountNotificationButton = () => {
   >(undefined);
   const [isPending, startTransition] = useTransition();
 
-  const getSubscription = async () => {
+  const getSubscription = useCallback(async () => {
     if (!pushManager) {
       return;
     }
 
     const subscription = await pushManager.getSubscription();
     setSubscription(subscription);
-  };
+  }, [pushManager]);
 
   useEffect(() => {
     if (!isSupported || !pushManager) {
@@ -32,7 +32,7 @@ export const AccountNotificationButton = () => {
     (async function () {
       await getSubscription();
     })();
-  }, [pushManager]);
+  }, [isSupported, pushManager, getSubscription]);
 
   const handleSubscribe = () => {
     if (!pushManager) {

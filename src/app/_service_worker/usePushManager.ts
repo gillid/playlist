@@ -20,7 +20,7 @@ export const usePushManager = () => {
         setPushManager(swRegistration.pushManager);
       })();
     }
-  }, []);
+  }, [isSupported]);
 
   return { isSupported, pushManager };
 };

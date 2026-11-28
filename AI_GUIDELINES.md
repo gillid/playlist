@@ -14,7 +14,7 @@ sorted by aggregated votes to produce a “what to play” list.
 
 | Layer                    | Technology                               | Reasoning                                                                       |
 | ------------------------ | ---------------------------------------- | ------------------------------------------------------------------------------- |
-| **Framework**            | Next.js 15 (App Router)                  | Modern React architecture, supports Server Components and Server Actions.       |
+| **Framework**            | Next.js 16 (App Router)                  | Modern React architecture, supports Server Components and Server Actions.       |
 | **Database**             | Prisma Postgres (via Vercel Marketplace) | Serverless PostgreSQL with built-in connection pooling and managed setup.       |
 | **ORM**                  | Prisma ORM                               | Schema-first approach, type-safe client, easy migrations.                       |
 | **Auth**                 | Better Auth + Custom Steam plugin        | Modern authServer framework with custom Steam OpenID plugin for authentication. |
