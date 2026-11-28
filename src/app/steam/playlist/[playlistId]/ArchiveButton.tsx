@@ -20,8 +20,8 @@ export const ArchiveButton: React.FC<{
   return (
     <Button
       type='button'
-      variant='secondary'
-      className='h-auto rounded border border-transparent bg-muted px-2 py-1 text-muted-foreground shadow-none hover:bg-muted/80 [&_svg]:size-5'
+      variant='muted'
+      size='pill'
       title={label}
       aria-label={label}
       disabled={isMutating}

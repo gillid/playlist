@@ -4,75 +4,39 @@ import {
   MinusIcon,
   ThumbsDownIcon,
   LoaderIcon,
+  type LucideIcon,
 } from 'lucide-react';
 import type { RatingValue } from '@/libs/prisma';
+import { buttonVariants, type ButtonProps } from '@/ui/button';
+import { cn } from '@/ui/utils';
 
-const base =
-  'py-1 px-2 inline-flex rounded border border-transparent transition-colors';
+export const ratingMeta: Record<
+  RatingValue,
+  { Icon: LucideIcon; activeVariant: ButtonProps['variant'] }
+> = {
+  YES: { Icon: ThumbsUpIcon, activeVariant: 'success' },
+  MAYBE: { Icon: MinusIcon, activeVariant: 'warning' },
+  NO: { Icon: ThumbsDownIcon, activeVariant: 'danger' },
+  PENDING: { Icon: LoaderIcon, activeVariant: 'muted' },
+};
 
 export const RatingIcon: React.FC<{
   value: RatingValue;
   active?: boolean;
 }> = ({ value, active = true }) => {
-  const sizeClass = `w-5 h-5`;
+  const { Icon, activeVariant } = ratingMeta[value];
 
-  switch (value) {
-    case 'YES':
-      return (
-        <span
-          title={value}
-          className={[
-            base,
-            active
-              ? 'bg-emerald-600/20 text-emerald-400 ring-1 ring-emerald-600/40'
-              : 'bg-muted text-muted-foreground hover:bg-muted/80',
-          ].join(' ')}
-        >
-          <ThumbsUpIcon className={sizeClass} />
-        </span>
-      );
-
-    case 'MAYBE':
-      return (
-        <span
-          title={value}
-          className={[
-            base,
-            active
-              ? 'bg-amber-600/20 text-amber-400 ring-1 ring-amber-600/40'
-              : 'bg-muted text-muted-foreground hover:bg-muted/80',
-          ].join(' ')}
-        >
-          <MinusIcon className={sizeClass} />
-        </span>
-      );
-
-    case 'PENDING':
-      return (
-        <span
-          title={value}
-          className={[
-            base,
-            'bg-muted text-muted-foreground',
-          ].join(' ')}
-        >
-          <LoaderIcon className={sizeClass} />
-        </span>
-      );
-
-    case 'NO':
-      return (
-        <span
-          title={value}
-          className={[
-            base,
-            active
-              ? 'bg-rose-600/20 text-rose-400 ring-1 ring-rose-600/40'
-              : 'bg-muted text-muted-foreground hover:bg-muted/80',
-          ].join(' ')}
-        >
-          <ThumbsDownIcon className={sizeClass} />
-        </span>
-      );
-  }
+  return (
+    <span
+      title={value}
+      className={cn(
+        buttonVariants({
+          variant: active ? activeVariant : 'muted',
+          size: 'pill',
+        })
+      )}
+    >
+      <Icon />
+    </span>
+  );
 };
