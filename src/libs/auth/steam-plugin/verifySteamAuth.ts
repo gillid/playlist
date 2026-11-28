@@ -1,8 +1,8 @@
-import type { Logger } from './types';
+import type { logger as appLogger } from '@/libs/logger';
 
 export const verifySteamAuth = async (
   searchParams: URLSearchParams,
-  logger: Logger
+  logger: typeof appLogger
 ) => {
   searchParams.set('openid.mode', 'check_authentication');
 
