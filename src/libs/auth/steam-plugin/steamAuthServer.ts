@@ -71,12 +71,15 @@ export const steamAuthServer = (
                 }
               }
 
-              const user = await ctx.context.internalAdapter.createUser({
-                name: userSummary.personaname,
-                image: userSummary.avatarfull,
-                email: userEmail,
-                emailVerified: true,
-              });
+              const user = await ctx.context.internalAdapter.createUser(
+                {
+                  name: userSummary.personaname,
+                  image: userSummary.avatarfull,
+                  email: userEmail,
+                  emailVerified: true,
+                },
+                { method: 'steam' }
+              );
 
               logger.info('Created new user');
 

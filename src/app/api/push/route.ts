@@ -1,7 +1,7 @@
 'use server';
 
 import type { NextRequest } from 'next/server';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { getServerEnv } from '@/libs/env/server';
 import { prisma } from '@/libs/prisma';
 

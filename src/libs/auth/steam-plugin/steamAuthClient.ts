@@ -21,7 +21,8 @@ export const steamAuthClient = (baseUrl: string, authPath: string) => {
             'http://specs.openid.net/auth/2.0/identifier_select',
         });
 
-        window.location.href = `${url}?${params.toString()}`;
+        url.search = params.toString();
+        window.location.href = url.href;
       },
     }),
   };
