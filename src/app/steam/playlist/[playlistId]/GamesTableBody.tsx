@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import type { RatingsMatrix } from './_functions/getPlaylistRatingsMatrix';
+import { ArchiveButton } from './ArchiveButton';
 import { GameThumb } from './GameThumb';
 import { RatingIcon } from './RatingIcon';
 import { RatingSelector } from './RatingSelector';
@@ -32,7 +33,7 @@ export const GamesTableBody: React.FC<{ ratingsMatrix: RatingsMatrix }> = ({
                   key={`${gameId}_${profileId}`}
                   className='px-3 py-2 align-middle text-center'
                 >
-                  {isCurrentUser ? (
+                  {isCurrentUser && !game.archived ? (
                     <RatingSelector value={value} gameId={gameId} />
                   ) : (
                     <span className={`inline-flex items-center rounded`}>
@@ -42,6 +43,10 @@ export const GamesTableBody: React.FC<{ ratingsMatrix: RatingsMatrix }> = ({
                 </td>
               );
             })}
+
+            <td className='px-3 py-2 align-middle text-center'>
+              <ArchiveButton gameId={game.id} archived={game.archived} />
+            </td>
           </motion.tr>
         );
       })}
