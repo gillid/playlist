@@ -83,7 +83,9 @@ export const getPlaylistRatingsMatrix = cache(
       // yesCount desc
       .sort((a, b) => b.yesCount - a.yesCount)
       // noCount asc
-      .sort((a, b) => a.noCount - b.noCount);
+      .sort((a, b) => a.noCount - b.noCount)
+      // archived last
+      .sort((a, b) => Number(a.archived) - Number(b.archived));
 
     const matrixParticipants: RatingsMatrix['participants'] =
       participantsSorted.map((p) => ({

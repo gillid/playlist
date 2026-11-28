@@ -18,12 +18,20 @@ const buttonVariants = cva(
           'bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
+        muted: 'bg-muted text-muted-foreground enabled:hover:bg-muted/80',
+        success:
+          'bg-emerald-600/20 text-emerald-400 ring-1 ring-emerald-600/40 enabled:hover:bg-emerald-600/30',
+        warning:
+          'bg-amber-600/20 text-amber-400 ring-1 ring-amber-600/40 enabled:hover:bg-amber-600/30',
+        danger:
+          'bg-rose-600/20 text-rose-400 ring-1 ring-rose-600/40 enabled:hover:bg-rose-600/30',
       },
       size: {
         default: 'h-9 px-4 py-2',
         sm: 'h-8 rounded-md px-3 text-xs',
         lg: 'h-10 rounded-md px-8',
         icon: 'h-9 w-9',
+        pill: 'h-auto rounded border border-transparent px-2 py-1 [&_svg]:size-5',
       },
     },
     defaultVariants: {

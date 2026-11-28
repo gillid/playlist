@@ -3,9 +3,9 @@
 import React, { useRef } from 'react';
 import useSWRMutation from 'swr/mutation';
 import type { RatingValue } from '@/libs/prisma';
-import { cn } from '@/ui/utils';
+import { Button } from '@/ui/button';
 import { rateGame } from './_actions/rateGame';
-import { RatingIcon } from './RatingIcon';
+import { ratingMeta } from './RatingIcon';
 
 export const RatingSelector: React.FC<{
   value: RatingValue;
@@ -37,6 +37,7 @@ export const RatingSelector: React.FC<{
   );
 
   const handleOnClick = async (rating: RatingValue) => {
+    if (rating === value) return;
     await trigger({ rating, gameId });
   };
 
@@ -49,20 +50,25 @@ export const RatingSelector: React.FC<{
         aria-label='Your rating'
         className='flex justify-center gap-2'
       >
-        {ratings.map((rating) => (
-          <button
-            key={rating}
-            type='button'
-            aria-pressed={value === rating}
-            className={cn(
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-ring'
-            )}
-            onClick={() => handleOnClick(rating)}
-            disabled={value === rating || isMutating}
-          >
-            <RatingIcon value={rating} active={value === rating} />
-          </button>
-        ))}
+        {ratings.map((rating) => {
+          const { Icon, activeVariant } = ratingMeta[rating];
+          const isActive = value === rating;
+
+          return (
+            <Button
+              key={rating}
+              type='button'
+              variant={isActive ? activeVariant : 'muted'}
+              size='pill'
+              title={rating}
+              aria-pressed={isActive}
+              onClick={() => handleOnClick(rating)}
+              disabled={isMutating}
+            >
+              <Icon />
+            </Button>
+          );
+        })}
       </div>
       {!!error && (
         <div className='mt-2 text-sm text-destructive'>{error?.message}</div>

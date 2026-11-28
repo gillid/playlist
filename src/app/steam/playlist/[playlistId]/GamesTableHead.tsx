@@ -33,6 +33,9 @@ export const GamesTableHead: React.FC = async () => {
             );
           }
         )}
+        <th className='px-3 py-2'>
+          <span className='sr-only'>Archive</span>
+        </th>
       </tr>
     </thead>
   );
