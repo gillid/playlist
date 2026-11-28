@@ -12,14 +12,14 @@ const parseEvent = (event) => {
     return {
       ...data,
     };
-  } catch (error) {
+  } catch {
     try {
       const body = event.data.text();
       return {
         title: 'Playlist',
         body,
       };
-    } catch (error) {
+    } catch {
       return {
         title: 'Playlist',
         body: 'New updates available!',
