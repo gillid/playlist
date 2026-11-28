@@ -1,5 +1,6 @@
 import 'server-only';
-import { withAccelerate } from '@prisma/extension-accelerate';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { getServerEnv } from '@/libs/env/server';
 // eslint-disable-next-line no-restricted-imports
 import { PrismaClient } from '@generated/prisma/client';
 // eslint-disable-next-line no-restricted-imports
@@ -11,9 +12,14 @@ const createPrismaClient = () => {
       ? ['query', 'error', 'warn']
       : ['error'];
 
+  const databaseUrl = getServerEnv('PRISMA_DATABASE_URL');
+  // Production connects through Prisma Accelerate; local dev uses a direct connection.
   const prismaClient = new PrismaClient({
     log: logLevel,
-  }).$extends(withAccelerate());
+    ...(databaseUrl.startsWith('prisma+')
+      ? { accelerateUrl: databaseUrl }
+      : { adapter: new PrismaPg({ connectionString: databaseUrl }) }),
+  });
 
   if (prismaClient && process.env.NODE_ENV !== 'production') {
     globalForPrisma.prisma = prismaClient;

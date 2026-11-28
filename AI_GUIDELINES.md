@@ -42,6 +42,7 @@ The project uses a **custom Prisma setup** via `prisma.config.ts` at the project
 
 - **Schema location**: `src/libs/prisma` (`schema.prisma` and nested `schema/*.prisma` files)
 - **Migrations directory**: `src/libs/prisma/migrations/`
+- **Datasource URL**: `DATABASE_URL`, read in `prisma.config.ts` for CLI commands (migrate, studio). It is not set in `schema.prisma` (Prisma 7).
 - **Generated client output**: `generated/prisma` (relative to the repo root; configured in `schema.prisma`)
 - **Views directory**: `src/libs/prisma/views/`
 - **TypedSQL queries**: `src/libs/prisma/queries/`
@@ -51,6 +52,7 @@ The Prisma client is exported as a singleton from `src/libs/prisma/index.ts` wit
 - Global instance caching for Next.js hot-reload compatibility
 - Development logging enabled (`query`, `error`, `warn`)
 - Production logging limited to `error` only
+- Connection: a `prisma+postgres://` `PRISMA_DATABASE_URL` connects through Prisma Accelerate (`accelerateUrl`); any other URL uses the `@prisma/adapter-pg` driver adapter
 
 ### Server Logic
 
@@ -148,9 +150,9 @@ Libs live in `src/libs/*` and are imported through the `@/libs/*` alias. Libs ma
 | ----------------------- | ------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_APP_URL`   | App URL (e.g. http://localhost:3000 or your Vercel domain).               |
 | `NEXT_PUBLIC_AUTH_PATH` | Auth base path (e.g. `/api/auth`).                                        |
-| `DATABASE_URL`          | Prisma connection string (Vercel Postgres).                               |
+| `DATABASE_URL`          | Direct Postgres URL used by the Prisma CLI (`prisma.config.ts`).          |
 | `POSTGRES_URL`          | (Optional) Vercel pooled Postgres URL; exposed by the Vercel integration. |
-| `PRISMA_DATABASE_URL`   | (Optional) Overrides Prisma's datasource URL when needed.                 |
+| `PRISMA_DATABASE_URL`   | Runtime Prisma URL: `prisma+postgres://` (Accelerate) or direct Postgres. |
 | `BETTER_AUTH_SECRET`    | Secret for Better Auth session/JWT signing.                               |
 | `STEAM_API_KEY`         | Steam Web API key.                                                        |
 | `VERCEL_OIDC_TOKEN`     | (Optional) Vercel OIDC token for service-to-service auth if applicable.   |
