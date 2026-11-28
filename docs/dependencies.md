@@ -31,3 +31,7 @@ The package is ESM with named exports only: use `import * as webpush from 'web-p
 ## Prisma connection modes
 
 The client in `src/libs/prisma/index.ts` picks its connection from the scheme of `PRISMA_DATABASE_URL`: `prisma+postgres://` connects through Prisma Accelerate (`accelerateUrl`), anything else uses `@prisma/adapter-pg`. The CLI reads `DATABASE_URL` in `prisma.config.ts`. Prisma has postponed, but not cancelled, its cutoff for Accelerate connections to Prisma Postgres. Moving to a direct connection later only needs a new `PRISMA_DATABASE_URL`; check the plan's connection limit and the pool size per serverless instance first.
+
+## Vercel build command lives in the repo
+
+`vercel.json` sets `buildCommand` to `pnpm run vercel-build`, which runs `prisma generate && prisma migrate deploy && next build`. Migrations therefore run on every Vercel build, using `DATABASE_URL` via `prisma.config.ts`, so every Vercel environment that builds needs it. Prisma 7 removed `prisma generate --no-engine`, which the old dashboard command used. `pnpm build` stays a plain `next build` so local builds never migrate.
