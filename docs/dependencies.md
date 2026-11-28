@@ -23,3 +23,11 @@ Match the major version in `.node-version` (currently 24), not the latest releas
 ## `web-push` 4
 
 The package is ESM with named exports only: use `import * as webpush from 'web-push'`. It ships no types, so `@types/web-push` (3.x) stays.
+
+## `effect` override for Prisma's config package
+
+`@prisma/config` pins `effect` to exactly `3.20.0`, which has a high-severity ReDoS advisory fixed in 3.22.1. `package.json` overrides `effect@<3.22.1` to `^3.22.5` so production audits stay clean. Remove the override once Prisma bumps its own pin, and run `pnpm audit --prod` to confirm.
+
+## Prisma connection modes
+
+The client in `src/libs/prisma/index.ts` picks its connection from the scheme of `PRISMA_DATABASE_URL`: `prisma+postgres://` connects through Prisma Accelerate (`accelerateUrl`), anything else uses `@prisma/adapter-pg`. The CLI reads `DATABASE_URL` in `prisma.config.ts`. Prisma has postponed, but not cancelled, its cutoff for Accelerate connections to Prisma Postgres. Moving to a direct connection later only needs a new `PRISMA_DATABASE_URL`; check the plan's connection limit and the pool size per serverless instance first.
