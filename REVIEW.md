@@ -7,7 +7,7 @@
 1. **Server Actions over API routes.** New mutations/queries triggered from the UI must be Server Actions. Flag new routes under `src/app/api/**` unless they serve an external webhook or a public unauthenticated endpoint.
 2. **Validate input with Zod.** Flag Server Actions or route handlers that use user input without schema validation.
 3. **UI primitives from `@/ui/*`.** Flag raw `<button>`, `<input>`, or bespoke bordered containers where `Button`, `Input`, or `Card` apply.
-4. **Libs boundaries.** Flag `@/libs-origin/*` imports outside `src/libs/_assembly`, `@/libs/*` imports inside raw libs, and `@/libs/*` imports inside the assembly.
+4. **No import cycles.** Flag circular imports between modules and `@generated/*` imports outside `src/libs/prisma`.
 5. **SteamIDs stay strings.** Flag any `Number(...)`, `parseInt`, or numeric typing of a SteamID64.
 6. **pnpm only.** Flag any `npm`/`yarn` usage, lockfile, or install instructions.
 

@@ -1,17 +1,8 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 import nextTypescript from 'eslint-config-next/typescript';
-
-const commonRestrictedImportPatterns = [
-  {
-    group: ['@/libs/assembly*'],
-    message: "Don't import from assembly file. Use @/libs/{NAME} instead.",
-  },
-  {
-    group: ['@generated/*'],
-    message: "Don't import from @/generated. Use @/libs/{NAME} instead.",
-  },
-];
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import { importX } from 'eslint-plugin-import-x';
 
 const eslintConfig = defineConfig([
   ...nextCoreWebVitals,
@@ -25,15 +16,28 @@ const eslintConfig = defineConfig([
   ]),
   {
     files: ['src/**/*.{ts,tsx,js,jsx}'],
+    plugins: { 'import-x': importX },
+    settings: {
+      'import-x/extensions': ['.ts', '.tsx', '.js', '.jsx', '.mjs'],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
+          project: './tsconfig.json',
+          alwaysTryTypes: true,
+        }),
+      ],
+    },
     rules: {
+      // Libs may depend on each other directly as long as the dependency
+      // graph stays acyclic.
+      'import-x/no-cycle': 'error',
       'no-restricted-imports': [
         'error',
         {
           patterns: [
-            ...commonRestrictedImportPatterns,
             {
-              group: ['@/libs-origin/*'],
-              message: "Don't import from @/libs-origin. Use @/libs instead.",
+              group: ['@generated/*'],
+              message:
+                "Don't import from @generated. Use @/libs/{NAME} instead.",
             },
           ],
         },
@@ -59,48 +63,6 @@ const eslintConfig = defineConfig([
           pathGroupsExcludedImportTypes: ['builtin'],
           alphabetize: { order: 'asc', caseInsensitive: true },
           'newlines-between': 'never',
-        },
-      ],
-    },
-  },
-  {
-    files: ['src/libs/**/*.{ts,tsx,js,jsx}'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            ...commonRestrictedImportPatterns,
-            {
-              group: ['@/libs-origin/*'],
-              message: "Don't import from @/libs-origin. Use @/libs instead.",
-            },
-            {
-              group: ['@/libs/*'],
-              message:
-                'Libs cross-imports are not allowed. Instead, use _assembly to do initialization with dependencies.',
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    files: [
-      'src/libs/_assembly/**',
-    ],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            ...commonRestrictedImportPatterns,
-            {
-              group: ['@/libs/*'],
-              message:
-                'Use @/libs-origin/* inside assembly to avoid referring to itself.',
-            },
-          ],
         },
       ],
     },

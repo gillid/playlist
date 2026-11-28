@@ -1,14 +1,13 @@
-import { createAuthClient as createBetterAuthClient } from 'better-auth/react';
+import { createAuthClient } from 'better-auth/react';
+import { getClientEnv } from '@/libs/env/client';
 import { steamAuthClient } from './steam-plugin/steamAuthClient';
 
-export const createAuthClient = (options: {
-  baseURL: string;
-  basePath: string;
-}) => {
-  return createBetterAuthClient({
-    appName: 'Playlist',
-    baseURL: options.baseURL,
-    basePath: options.basePath,
-    plugins: [steamAuthClient(options.baseURL, options.basePath)],
-  });
-};
+const baseURL = getClientEnv('NEXT_PUBLIC_APP_URL');
+const basePath = getClientEnv('NEXT_PUBLIC_AUTH_PATH');
+
+export const authClient = createAuthClient({
+  appName: 'Playlist',
+  baseURL,
+  basePath,
+  plugins: [steamAuthClient(baseURL, basePath)],
+});

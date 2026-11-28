@@ -2,8 +2,10 @@ import 'server-only';
 import type { BetterAuthPlugin } from 'better-auth';
 import { createAuthEndpoint } from 'better-auth/api';
 import { setSessionCookie } from 'better-auth/cookies';
+import type { logger as appLogger } from '@/libs/logger';
+import type { prisma as appPrisma } from '@/libs/prisma';
+import type { SteamAPI } from '@/libs/steam/SteamAPI';
 import { extractSteamId } from './extractSteamId';
-import type { Prisma, Steam, Logger } from './types';
 import { verifySteamAuth } from './verifySteamAuth';
 
 /**
@@ -11,9 +13,9 @@ import { verifySteamAuth } from './verifySteamAuth';
  * Uses OpenID 2.0 protocol instead of standard OAuth
  */
 export const steamAuthServer = (
-  prisma: Prisma,
-  steam: Steam,
-  logger: Logger
+  prisma: typeof appPrisma,
+  steam: SteamAPI,
+  logger: typeof appLogger
 ) => {
   return {
     id: 'steam',

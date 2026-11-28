@@ -30,7 +30,7 @@ pnpm db:migrate        # create + apply migration
 1. **Server Actions over API routes.** API routes only for external webhooks or public unauthenticated endpoints.
 2. **Validate all input with Zod** at system boundaries.
 3. **UI primitives come from `@/ui/*`.** No hand-rolled buttons, inputs, or cards.
-4. **Respect the libs boundaries.** Raw libs in `src/libs/*` use relative imports only; cross-lib wiring happens in `src/libs/_assembly`. Never import `@/libs-origin/*` outside the assembly.
+4. **No import cycles.** Libs may import each other via `@/libs/*`, but the graph must stay acyclic (`import-x/no-cycle` is enforced). Never import `@generated/*` outside `src/libs/prisma`.
 5. **SteamIDs are strings.** Never parse them into `Number`.
 6. **Never commit directly to `main`** — work on a feature branch; commits happen only when explicitly requested.
 
