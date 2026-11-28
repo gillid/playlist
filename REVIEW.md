@@ -11,6 +11,11 @@
 5. **SteamIDs stay strings.** Flag any `Number(...)`, `parseInt`, or numeric typing of a SteamID64.
 6. **pnpm only.** Flag any `npm`/`yarn` usage, lockfile, or install instructions.
 
+## Dependencies
+
+- Flag a `typescript` bump past `6.0.x` (typescript-eslint does not support TypeScript 7 yet; see `docs/dependencies.md`).
+- Flag `@types/node` major versions that differ from the Node version in `.node-version`.
+
 ## Privacy & security
 
 - Flag new logging or error reporting that could leak tokens, secrets, or private Steam profile data.

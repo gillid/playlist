@@ -71,12 +71,15 @@ export const steamAuthServer = (
                 }
               }
 
-              const user = await ctx.context.internalAdapter.createUser({
-                name: userSummary.personaname,
-                image: userSummary.avatarfull,
-                email: userEmail,
-                emailVerified: true,
-              });
+              const user = await ctx.context.internalAdapter.createUser(
+                {
+                  name: userSummary.personaname,
+                  image: userSummary.avatarfull,
+                  email: userEmail,
+                  emailVerified: true,
+                },
+                { method: 'steam' }
+              );
 
               logger.info('Created new user');
 
@@ -122,7 +125,9 @@ export const steamAuthServer = (
             const error = e as Error;
             logger.error(error.message);
 
-            return ctx.redirect('/api/auth/error?error=' + error.message);
+            return ctx.redirect(
+              '/api/auth/error?error=' + encodeURIComponent(error.message)
+            );
           }
         }
       ),
