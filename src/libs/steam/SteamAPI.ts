@@ -5,6 +5,8 @@ import type {
   StoreSearch,
 } from './APIResponseTypes';
 
+const GAME_DETAILS_REVALIDATE_SECONDS = 60 * 60 * 24;
+
 export class SteamAPI {
   private readonly apiKey: string;
 
@@ -65,7 +67,15 @@ export class SteamAPI {
       appids: appid,
     });
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      next: { revalidate: GAME_DETAILS_REVALIDATE_SECONDS },
+    });
+
+    // Next only caches OK responses, so a rate-limit error is retried on the next render
+    if (!response.ok) {
+      return undefined;
+    }
+
     const data: GetGameDetails = await response.json();
 
     if (data && data[appid] && data[appid].success) {
